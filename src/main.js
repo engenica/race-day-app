@@ -107,7 +107,7 @@ function betFields(d, form) {
   return `${races.length ? `<label class="racepick">Race from the racecard<select id="${p}race" data-form="${form}" data-pick="race">
       <option value="">Pick a race…</option>${races.map(r => `<option value="${esc(r.id)}" ${r.id === cur ? 'selected' : ''}>${esc(r.time + ' ' + r.course)}${r.race_name ? ' · ' + esc(r.race_name) : ''} (${r.runners.size})</option>`).join('')}</select></label>` : ''}
     <div class="grid">
-      <label>Race time<input id="${p}time" data-form="${form}" data-f="time" value="${esc(d.time)}" placeholder="13:40" inputmode="numeric" autocomplete="off"></label>
+      <label>Race time<input id="${p}time" data-form="${form}" data-f="time" value="${esc(d.time)}" placeholder="1340" inputmode="numeric" autocomplete="off"></label>
       <label>Racecourse<input id="${p}course" data-form="${form}" data-f="course" value="${esc(d.course)}" list="dlc" placeholder="Leopardstown" autocomplete="off"></label>
       <label>Horse no.<input id="${p}horse" data-form="${form}" data-f="horse" value="${esc(d.horse)}" inputmode="numeric" placeholder="7" autocomplete="off"></label>
       <label>Stake (€)<input id="${p}stake" data-form="${form}" data-f="stake" value="${esc(d.stake)}" inputmode="decimal" placeholder="20" autocomplete="off"></label>
@@ -433,6 +433,8 @@ document.addEventListener('input', e => {
   if (t.id === 'cText') { previewCard(); return; }
   const f = t.dataset.f, form = t.dataset.form;
   if (f && forms[form]) {
+    // iPhone number pads have no colon: type 1340 (or 140) and the colon goes in for you.
+    if (f === 'time') { const dg = t.value.replace(/\D/g, '').slice(0, 4); t.value = dg.length > 2 ? dg.slice(0, -2) + ':' + dg.slice(-2) : dg; }
     forms[form][f] = t.value;
     if (f === 'stake') { const n = $(form[0] + 'cost'); if (n) n.textContent = costText(forms[form]); }
     if (f === 'time' || f === 'course' || f === 'horse') updRunners(form);
@@ -441,6 +443,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.f === 'time' && forms[t.dataset.form]) { const n = normTime(t.value); t.value = n; forms[t.dataset.form].time = n; updRunners(t.dataset.form); return; }
   if (t.dataset.pick === 'race' && forms[t.dataset.form]) {
     const f = forms[t.dataset.form], r = card().get(t.value), p = t.dataset.form[0];
     if (r) { f.time = r.time; f.course = r.course; $(p + 'time').value = r.time; $(p + 'course').value = r.course; updRunners(t.dataset.form); }
