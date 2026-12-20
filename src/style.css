@@ -4,13 +4,15 @@
 --ink:light-dark(#22141a,#f4eaed);--soft:light-dark(#6f5a61,#bfa8af);--hi:light-dark(#6d1f33,#f1b9c6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+/* Netlify's "Powered by" badge sits bottom-right on the free plan: keep the tab bar clear of it. Set to 0px if the badge goes away. */
+:root{--lift:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 input[type=checkbox]{accent-color:var(--m)}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:84px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:calc(84px + var(--lift))}
 header{position:relative;overflow:hidden;color:#fff;padding:22px 18px 18px;
 background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.13) 46px 48px,transparent 48px 120px),linear-gradient(160deg,var(--m),var(--md))}
 .brand{display:flex;align-items:center;gap:14px}
@@ -88,7 +90,7 @@ label input,label select{display:block;width:100%;margin-top:3px;min-height:44px
 .bank span{font-size:13px;color:var(--soft)}
 .empty{text-align:center;color:var(--soft);padding:30px 10px}
 .note{font-size:14px;color:var(--soft)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--md);z-index:5}
+nav.tabs{position:fixed;left:8px;right:8px;bottom:calc(var(--lift) + env(safe-area-inset-bottom));max-width:544px;margin:0 auto;background:var(--md);z-index:5;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{background:none;border:0;color:rgba(255,255,255,.7);min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;font-size:14px;border-top:4px solid transparent}
 nav.tabs button[aria-current=page]{color:#fff;border-top-color:var(--gold)}
@@ -102,7 +104,7 @@ nav.tabs svg{width:24px;height:24px}
 .places .pl{font:700 20px "Barlow Condensed",sans-serif;padding-bottom:10px}
 .check{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);min-height:44px}
 .check input{width:22px;height:22px;margin:0}
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-weight:600;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--lift));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-weight:600;max-width:90vw}
 .err{color:#b3261e;font-size:14px}
 
 /* ---------- standalone app additions ---------- */
@@ -128,7 +130,6 @@ input.pin{font:700 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.25em;tex
 .linkbox{font-weight:600;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 nav.tabs[hidden]{display:none}
 nav.tabs div{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
-nav.tabs{padding-bottom:env(safe-area-inset-bottom)}
 header{padding-top:max(22px,env(safe-area-inset-top))}
 .racepick{margin-bottom:10px}
 textarea{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font:14px/1.4 ui-monospace,monospace;color:inherit}
