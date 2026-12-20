@@ -18,7 +18,7 @@ npm run dev              # http://localhost:5173
 
 With no `.env.local`, the app runs in **local mode**: everything is saved in that browser only (Settings > Load example data to try it).
 
-To run against a real database locally you need Docker and the Supabase CLI:
+To run against a real database locally you need Docker  and the Supabase CLI:
 
 ```bash
 npx supabase start       # local Postgres, auth, realtime and a test mailbox at http://127.0.0.1:54324
