@@ -1,0 +1,142 @@
+:root{color-scheme:light dark;
+--m:#6d1f33;--md:#4b1222;--gold:#d6a23e;
+--bg:light-dark(#ffffff,#170a0f);--card:light-dark(#f8f2f3,#251219);--line:light-dark(#e8d8dc,#3d2129);
+--ink:light-dark(#22141a,#f4eaed);--soft:light-dark(#6f5a61,#bfa8af);--hi:light-dark(#6d1f33,#f1b9c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+input[type=checkbox]{accent-color:var(--m)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:84px}
+header{position:relative;overflow:hidden;color:#fff;padding:22px 18px 18px;
+background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.13) 46px 48px,transparent 48px 120px),linear-gradient(160deg,var(--m),var(--md))}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:64px;height:64px;flex:none}
+header h1{font-size:40px;letter-spacing:.01em}
+header p{margin:2px 0 0;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+.stats b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.stats span{font-size:13px;opacity:.85}
+.banner{background:#fff3c4;color:#4a3500;padding:10px 16px;font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.banner button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit}
+main{padding:18px 16px;flex:1}
+.view h2{font-size:30px;margin-bottom:4px}
+.lead{color:var(--soft);margin:0 0 16px}
+.snapbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:230px;border-radius:22px;border:0;color:#fff;text-align:center;
+background:repeating-linear-gradient(118deg,transparent 0 46px,rgba(255,255,255,.12) 46px 48px,transparent 48px 120px),var(--m);font:700 28px "Barlow Condensed",sans-serif;position:relative}
+.snapbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.snapbtn small{font:500 15px Barlow,sans-serif;opacity:.9}
+.snapbtn svg{color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:46px;border-radius:12px;padding:10px 16px;border:2px solid var(--m);background:var(--m);color:#fff;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3a0e1a}
+.btn.ghost{background:transparent;color:var(--hi);border-color:var(--line)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--hi);text-decoration:underline;padding:8px 0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--soft);font-weight:600}
+label input,label select{display:block;width:100%;margin-top:3px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:3px;background:var(--bg)}
+.seg button{flex:1;min-height:42px;border:0;background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--m);color:#fff}
+.thumb{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:var(--card);margin-bottom:12px}
+.status{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);margin-bottom:12px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--m);animation:sp 0.8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cardhead h3{font-size:22px}
+.search{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);margin-bottom:14px}
+.race{margin-bottom:18px}
+.racehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--m);padding-bottom:4px;margin-bottom:6px}
+.racehead h3{font-size:22px}
+.list{list-style:none;margin:0;padding:0}
+.list li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;min-height:52px}
+.horse{flex:none;width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--m);color:#fff;font:700 24px/1 "Barlow Condensed",sans-serif;box-shadow:0 0 0 2px var(--gold)}
+.horse small{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:1px}
+.list li.split{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.list li.split>button:first-child{flex:1;min-width:0;border-bottom:0}
+.list li .paidbtn{flex:none;width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;font-size:14px;color:var(--ink)}
+.list li .paidbtn.on{background:var(--m);border-color:var(--m);color:#fff}
+.list.settled li{opacity:.6}
+.list.settled li .money{text-decoration:line-through}
+.subhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 4px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.subhead h3{font-size:20px}
+.openraces{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.openraces b{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;color:var(--ink)}
+.chips button.sp{border-color:var(--hi);color:var(--hi)}
+.grow{flex:1}
+.grow b{display:block}
+.grow span{font-size:14px;color:var(--soft)}
+.tag{flex:none;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+.tag.won{background:var(--gold);border-color:var(--gold);color:#3a0e1a}
+.tag.placed{border-color:var(--hi);color:var(--hi)}
+.money{flex:none;text-align:right;font:700 20px "Barlow Condensed",sans-serif}
+.money small{display:block;font:500 13px Barlow,sans-serif;color:var(--soft)}
+.money.pay{color:var(--hi)}
+.bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.bank div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.bank b{display:block;font:700 28px/1.05 "Barlow Condensed",sans-serif}
+.bank span{font-size:13px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}
+.note{font-size:14px;color:var(--soft)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--md);z-index:5}
+nav.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{background:none;border:0;color:rgba(255,255,255,.7);min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;font-size:14px;border-top:4px solid transparent}
+nav.tabs button[aria-current=page]{color:#fff;border-top-color:var(--gold)}
+nav.tabs button[aria-current=page] svg{color:var(--gold)}
+nav.tabs svg{width:24px;height:24px}
+.overlay{position:fixed;inset:0;background:rgba(20,5,10,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 24px}
+.sheet h2{font-size:28px}
+.terms{background:var(--card);border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:600}
+.places{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;margin:8px 0}
+.places .pl{font:700 20px "Barlow Condensed",sans-serif;padding-bottom:10px}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);min-height:44px}
+.check input{width:22px;height:22px;margin:0}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;font-weight:600;max-width:90vw}
+.err{color:#b3261e;font-size:14px}
+
+/* ---------- standalone app additions ---------- */
+.htitle{flex:1}
+.htitle h1{font-size:40px}
+.htitle p{margin:2px 0 0;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.hbtn{flex:none;align-self:flex-start;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center}
+.livepill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);border-radius:99px;padding:2px 10px}
+.livepill i{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 3px rgba(95,211,141,.25)}
+.livepill.off i{background:#f0b44c;box-shadow:none}
+.livepill.org{background:var(--gold);color:#3a0e1a}
+.lbl{display:block;font-size:13px;color:var(--soft);font-weight:600}
+input.pin{font:700 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.25em;text-align:center}
+.rowbox{width:100%;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 2px;min-height:52px}
+.list li .rowbox .grow span{display:block}
+.result{display:block;font-size:14px;font-weight:600;color:var(--hi) !important}
+.rank{flex:none;width:26px;text-align:center;font:700 18px "Barlow Condensed",sans-serif;color:var(--soft)}
+.chip{display:inline-block;min-height:32px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
+.chip.sp{border-color:var(--hi);color:var(--hi)}
+.quick{margin-bottom:12px}
+.quick .note{display:block;margin-bottom:6px}
+.sheet .card h3{font-size:22px;margin-bottom:4px}
+.linkbox{font-weight:600;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+nav.tabs[hidden]{display:none}
+nav.tabs div{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+nav.tabs{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:max(22px,env(safe-area-inset-top))}
+.racepick{margin-bottom:10px}
+textarea{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font:14px/1.4 ui-monospace,monospace;color:inherit}
+input[type=file]{min-height:auto;padding:8px 0;border:0}
+.hint{margin:8px 0 0;color:var(--hi)}
+.runners{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:10px}
+.runners button{min-height:40px;text-align:left;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.2}
+.runners button b{display:inline-block;min-width:22px;color:var(--hi)}
+.runners button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
+.runners button[aria-pressed=true] b{color:var(--gold)}
+.err ul{margin:4px 0 0;padding-left:18px}
