@@ -86,14 +86,14 @@ function vGate() {
     <button class="btn gold wide" style="margin-top:12px" ${gate.busy ? 'disabled' : ''}>${gate.busy ? 'Checking…' : 'Watch live'}</button></form>
     <button class="link" data-act="gate-email">I'm the organiser: sign in</button></section>`;
   if (gate.step === 'email') return `<section class="view"><h2>Organiser sign in</h2>
-    <p class="lead">We'll email you a sign-in link and a 6-digit code. Only the organiser's email works.</p>
+    <p class="lead">We'll email you a sign-in link. Only the organiser's email works.</p>
     <form class="card" data-form="email"><label>Email<input id="gEmail" type="email" autocomplete="email" value="${esc(gate.email)}" placeholder="you@example.com" required></label>
     ${msg}<button class="btn gold wide" style="margin-top:12px" ${gate.busy ? 'disabled' : ''}>${gate.busy ? 'Sending…' : 'Email me a sign-in link'}</button></form>
     <button class="link" data-act="gate-pin">Back to PIN</button></section>`;
   return `<section class="view"><h2>Check your email</h2>
-    <p class="lead">We sent a sign-in email to <b>${esc(gate.email)}</b>. Tap the link in it, or type the 6-digit code here. If you added Each Way to your home screen, use the code.</p>
-    <form class="card" data-form="code"><label>Code<input id="gCode" class="pin" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="123456"></label>
-    ${msg}<button class="btn gold wide" style="margin-top:12px" ${gate.busy ? 'disabled' : ''}>${gate.busy ? 'Checking…' : 'Sign in'}</button></form>
+    <p class="lead">We sent a sign-in email to <b>${esc(gate.email)}</b>. Open it on this phone and tap the link. If the email also shows a 6-digit code, you can type it below instead (useful if you opened Each Way from a home-screen shortcut).</p>
+    <form class="card" data-form="code"><label>6-digit code (only if your email has one)<input id="gCode" class="pin" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="123456"></label>
+    ${msg}<button class="btn gold wide" style="margin-top:12px" ${gate.busy ? 'disabled' : ''}>${gate.busy ? 'Checking…' : 'Sign in with the code'}</button></form>
     <button class="link" data-act="gate-email">Use a different email or send again</button></section>`;
 }
 function vNotAdmin() {
